@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="University Student Activity Management Portal - View events, explore activities and register.">
+  <meta name="author" content="Student Activity Portal">
+  <meta name="keywords" content="student activities, events, registration, university portal">
+  <title>Student Activity Management Portal | University</title>
+  <style>
+    body{font-family:Arial,sans-serif;margin:0;line-height:1.6;background:#f8fafc;color:#111}
+    header,footer{background:#1a365d;color:#fff;padding:1rem 2rem}
+    header h1{margin:0;font-size:1.8rem}
+    nav ul{list-style:none;padding:0;display:flex;gap:20px;flex-wrap:wrap}
+    nav a{color:#fff;text-decoration:none;font-weight:bold}
+    nav a:hover{text-decoration:underline}
+    nav a:focus, input:focus, select:focus, textarea:focus, button:focus{outline:3px solid #f59e0b;outline-offset:2px}
+    main{padding:2rem;max-width:1000px;margin:auto}
+    section,article,aside{border:1px solid #ddd;padding:1rem;margin:1rem 0;border-radius:8px;background:#fff}
+    label{display:block;margin-top:12px;font-weight:bold}
+    input[type="text"],input[type="email"],input[type="tel"],select,textarea{width:100%;padding:10px;margin-top:4px;box-sizing:border-box;border:1px solid #999;border-radius:4px}
+    fieldset{margin-top:15px;border:1px solid #999;border-radius:4px}
+    fieldset label{display:inline;font-weight:normal;margin-right:15px}
+    fieldset input{width:auto}
+    button{background:#1a365d;color:#fff;padding:10px 22px;border:none;border-radius:4px;cursor:pointer;margin-right:10px;font-size:1rem}
+    button[type="reset"]{background:#64748b}
+    .skip-link{position:absolute;left:-999px}
+    .skip-link:focus{position:static;background:yellow;color:black;padding:8px;display:inline-block}
+    footer a{color:#fff}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Q1: SEMANTIC STRUCTURE -->
+  <header>
+    <h1>University Student Activity Management Portal</h1>
+    <p>Explore, Register &amp; Participate</p>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#events">Upcoming Events</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#register">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="events" aria-labelledby="events-heading">
+      <h2 id="events-heading">Upcoming Events</h2>
+      <article aria-labelledby="hackathon-heading">
+        <h3 id="hackathon-heading">Hackathon 2026</h3>
+        <p><time datetime="2026-11-28">28 Nov 2026</time> | Tech Block, 9 AM</p>
+        <p>24-hour coding challenge for all branches. Build innovative IoT solutions.</p>
+      </article>
+      <article aria-labelledby="cultural-heading">
+        <h3 id="cultural-heading">Cultural Fest - Utsav</h3>
+        <p><time datetime="2026-12-05">5 Dec 2026</time> | Main Ground, 4 PM</p>
+        <p>Dance, Music, Drama and Fashion Show. Open to all students.</p>
+      </article>
+    </section>
+
+    <section id="activities" aria-labelledby="activities-heading">
+      <h2 id="activities-heading">Explore University Activities</h2>
+      <ul>
+        <li>Technical Clubs - Robotics, Coding, IoT</li>
+        <li>Cultural Clubs - Music, Dance, Theatre</li>
+        <li>Sports - Cricket, Football, Badminton</li>
+        <li>NSS &amp; Social Service</li>
+      </ul>
+    </section>
+
+    <aside aria-labelledby="notice-heading">
+      <h2 id="notice-heading">Important Notice</h2>
+      <p>Last date for registration is <strong>24 Nov 2026</strong>. Bring your College ID card.</p>
+    </aside>
+
+    <!-- Q2: ACCESSIBLE FORM -->
+    <section id="register" aria-labelledby="register-heading">
+      <h2 id="register-heading">Student Registration Form</h2>
+      <form action="#" method="post" aria-label="Student registration form">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your full name" autocomplete="name">
+
+        <label for="email">Email ID *</label>
+        <input type="email" id="email" name="email" required placeholder="example@college.edu" autocomplete="email">
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="98765 43210" autocomplete="tel">
+
+        <label for="regno">Registration Number *</label>
+        <input type="text" id="regno" name="regno" required placeholder="e.g. 23EC001">
+
+        <label for="branch">Branch / Department *</label>
+        <select id="branch" name="branch" required>
+          <option value="">-- Select Branch --</option>
+          <option value="cse">CSE</option>
+          <option value="ece">ECE</option>
+          <option value="eee">EEE</option>
+          <option value="mech">Mechanical</option>
+          <option value="civil">Civil</option>
+        </select>
+
+        <fieldset>
+          <legend>Year of Study *</legend>
+          <input type="radio" id="y1" name="year" value="1" required>
+          <label for="y1">1st Year</label>
+          <input type="radio" id="y2" name="year" value="2">
+          <label for="y2">2nd Year</label>
+          <input type="radio" id="y3" name="year" value="3">
+          <label for="y3">3rd Year</label>
+          <input type="radio" id="y4" name="year" value="4">
+          <label for="y4">4th Year</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Interested Activities (Select all that apply)</legend>
+          <input type="checkbox" id="hack" name="activity" value="hackathon">
+          <label for="hack">Hackathon</label>
+          <input type="checkbox" id="cult" name="activity" value="cultural">
+          <label for="cult">Cultural Fest</label>
+          <input type="checkbox" id="sports" name="activity" value="sports">
+          <label for="sports">Sports</label>
+          <input type="checkbox" id="nss" name="activity" value="nss">
+          <label for="nss">NSS</label>
+        </fieldset>
+
+        <label for="event">Select Event *</label>
+        <select id="event" name="event" required>
+          <option value="">-- Choose Event --</option>
+          <option value="hackathon">Hackathon 2026</option>
+          <option value="utsav">Cultural Fest - Utsav</option>
+        </select>
+
+        <label for="message">Why do you want to join? / Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Write in 2-3 lines..."></textarea>
+
+        <br><br>
+        <button type="submit">Register Now</button>
+        <button type="reset">Clear Form</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 University Student Activity Portal | Contact: activities@university.edu</p>
+    <p><a href="#main-content">Back to Top</a></p>
+  </footer>
+
+  <!--
+  Q3: GIT + AUDIT
+  git init
+  git add index.html
+  git commit -m "feat: create semantic HTML structure with header nav main footer"
+  git commit -m "feat: add accessible registration form with labels and fieldset"
+  git commit -m "fix: add meta tags and accessibility improvements"
+  AUDIT: Chrome > F12 > Lighthouse > Accessibility > Screenshot
+  -->
+</body>
+</html>
